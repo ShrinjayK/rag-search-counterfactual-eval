@@ -1,0 +1,17 @@
+# Virtual environments & Python cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large raw/processed datasets, local SQLite cache & vector indexes
+data/raw/
+data/processed/
+data/cache/
+artifacts/indexes/
+artifacts/results/*.parquet
+
+# Keep lightweight CSV summaries and 300-DPI figures tracked for GitHub README
+!artifacts/results/*.csv
+!artifacts/figures/*.png*.egg-info/ 

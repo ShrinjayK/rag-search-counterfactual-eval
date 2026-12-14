@@ -1,0 +1,9 @@
+[project]
+name = "rag-search-counterfactual-eval"
+version = "0.1.0"
+description = "Hybrid RAG E-Commerce Search with Counterfactual Off-Policy Evaluation & CUPED A/B Simulation"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]

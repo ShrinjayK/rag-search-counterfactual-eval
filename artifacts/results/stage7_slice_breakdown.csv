@@ -1,0 +1,9 @@
+slice,n_queries,bm25_nDCG@10,hybrid_ce_nDCG@10,gated_rag_nDCG@10,lift_vs_bm25_pp,lift_vs_ce_pp,zero_exact_drop_pp
+All Holdout Queries,7461,0.2777,0.3642,0.3652,8.75,0.1,10.88
+Length: Short (1-2 words),1465,0.2565,0.3398,0.3419,8.54,0.21,12.56
+Length: Medium (3-5 words),4945,0.2795,0.3698,0.3705,9.1,0.07,10.98
+Length: Long-Tail (6+ words),1051,0.2986,0.3716,0.3727,7.41,0.11,8.09
+Trap: Has Negation,618,0.2228,0.2741,0.2759,5.31,0.18,5.83
+Trap: Has Numeric Spec,1153,0.2595,0.3588,0.3597,10.02,0.09,10.84
+Trap: Natural Use Case,847,0.1858,0.2581,0.2595,7.37,0.13,10.15
+Cohort: LLM Routed Queries,1809,0.1221,0.206,0.2101,8.8,0.41,17.74

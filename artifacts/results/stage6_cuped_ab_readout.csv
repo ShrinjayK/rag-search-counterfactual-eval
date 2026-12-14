@@ -1,0 +1,5 @@
+arm,llm_call_rate_%,p95_latency_ms,conv_rate_%,raw_lift_pp,p_value_raw,cuped_lift_pp,cuped_ci95_pp,p_value_cuped
+1_Control_BM25,0.0,12.0,10.23,0.0,1.0,0.0,"[-0.97, +0.97 ]",1.0
+2_Treatment_A_Hybrid_CE,0.0,28.0,11.66,1.43,0.00502,1.43,"[+0.44, +2.43 ]",0.00483
+3_Treatment_B_Gated_Hybrid_RAG,24.2,1135.3,11.0,0.78,0.12323,0.78,"[-0.21, +1.76 ]",0.12147
+4_Treatment_C_Ungated_100pct_LLM,100.0,1312.2,10.21,-0.01,0.97844,-0.01,"[-0.98, +0.96 ]",0.97836

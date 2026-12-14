@@ -1,0 +1,60 @@
+project:
+  name: "rag-search-counterfactual-eval"
+  random_seed: 42
+
+data:
+  dataset_name: "tasksource/esci"
+  locale: "us"
+  use_small_version: true # ~14.5K real queries, ~336K human-judged pairs
+  distractor_catalog_size: 150000 # Extra unjudged products to create realistic ~390K catalog
+  splits:
+    calibration_frac: 0.50 # Train LightGBM reward model & calibrate routing gate
+    validation_frac: 0.25 # Off-Policy Evaluation (IPS / SNIPS / Doubly Robust)
+    holdout_frac: 0.25 # Locked final CUPED A/B readout & latency frontier
+  esci_gains:
+    E: 1.00 # Exact match
+    S: 0.10 # Substitute
+    C: 0.01 # Complement
+    I: 0.00 # Irrelevant
+
+retrieval:
+  bm25_top_k: 100
+  dense_top_k: 100
+  rrf_k: 60 # Reciprocal Rank Fusion smoothing constant
+  rerank_top_k: 30 # Candidates passed to Cross-Encoder
+  final_top_k: 10 # Top-10 results shown to user (for nDCG@10)
+  embedding_model: "nomic-embed-text"
+  embedding_batch_size: 128 # Optimal batch size for RTX 2080 Super 8GB VRAM
+  cross_encoder_model: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  cross_encoder_device: "cuda" # Runs on your RTX 2080 Super
+
+llm_router:
+  ollama_base_url: "http://localhost:11434"
+  model_name: "qwen3:4b"
+  prompt_version: "v1"
+  temperature: 0.0
+  think: false
+  max_tokens: 220
+  cache_db_path: "data/cache/llm_rewrites.sqlite"
+  # Confidence gate triggers LLM rewrite when initial retrieval looks uncertain:
+  jaccard_overlap_threshold: 0.12 # Low agreement between BM25 and FAISS top-10
+  rerank_margin_threshold: 1.80 # Narrow gap between rank-1 and rank-5 cross-encoder scores
+  excluded_term_penalty: 2.50 # Score penalty applied when candidate violates negated terms
+
+causal_ope:
+  logging_temperature: 1.25 # Softmax temperature for stochastic baseline policy pi_0
+  target_temperature: 0.25 # Low-temperature target policy pi_e for smooth propensities
+  ips_clip_max: 15.0 # Maximum importance weight clipping to bound variance
+  bootstrap_iterations: 1000
+  esci_click_probs: # True relevance-conditioned click probability P(Click | Rel)
+    E: 0.65
+    S: 0.25
+    C: 0.08
+    I: 0.01
+
+ab_simulation:
+  alpha: 0.05
+  power: 0.80
+  cuped_target_rho: 0.52 # Pre-experiment user propensity correlation (~27% variance reduction)
+  latency_budget_ms: 150.0 # Latency allowed before user bounce penalty kicks in
+  latency_penalty_per_100ms: 0.0015 # -0.15 pp conversion penalty per +100 ms over budget
