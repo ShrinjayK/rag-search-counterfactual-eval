@@ -4,6 +4,7 @@
 ![Retrieval](https://img.shields.io/badge/Retrieval-BM25%20%2B%20FAISS%20%2B%20CrossEncoder-teal)
 ![LLM](https://img.shields.io/badge/Local%20LLM-Ollama%20qwen3%3A4b-purple)
 ![Causal](https://img.shields.io/badge/Causal%20Inference-IPS%20%7C%20SNIPS%20%7C%20DR%20%7C%20CUPED-orange)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 An end-to-end **Product Data Science & Search Ranking Experimentation** case study evaluating whether a confidence-gated LLM query-rewriting router (`qwen3:4b`) improves e-commerce search relevance and net conversion over lexical (`BM25`), dense semantic (`nomic-embed-text` + `FAISS`), and neural reranking (`MiniLM-L-6-v2` Cross-Encoder) baselines across **632,105 Amazon catalog products** and **29,844 real customer search queries**.
 
@@ -19,6 +20,7 @@ An end-to-end **Product Data Science & Search Ranking Experimentation** case stu
    - [4.3 Locked Holdout CUPED A/B Readout & Latency Pareto Frontier](#43-locked-holdout-cuped-ab-readout--latency-pareto-frontier)
 5. [Repository Structure](#5-repository-structure)
 6. [Complete Reproduction Guide (Stages 1–6)](#6-complete-reproduction-guide-stages-16)
+7. [License & Dataset Attribution](#7-license--dataset-attribution)
 
 ---
 
@@ -286,3 +288,9 @@ python -m src.evaluation.slice_diagnostics
 python tests/test_stage5_6_causal.py
 python -m src.evaluation.generate_plots_and_report
 ```
+---
+
+## 7. License & Dataset Attribution
+
+* **Codebase:** Released under the [MIT License](LICENSE).
+* **Dataset:** The underlying Amazon Shopping Queries Dataset (`tasksource/esci`) is provided by Amazon Research under the Apache-2.0 License.
